@@ -70,9 +70,9 @@
                 <p>Action | Drama | Telugu</p>
                 <p class="rating">⭐ Movie</p>
 
-                <button onclick="alert('RRR booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='RRR') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Baahubali 2 -->
@@ -85,9 +85,9 @@
                 <p>Action | Fantasy | Telugu</p>
                 <p class="rating">⭐ Movie</p>
 
-                <button onclick="alert('Baahubali 2 booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Baahubali 2') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Salaar -->
@@ -100,9 +100,9 @@
                 <p>Action | Thriller | Telugu</p>
                 <p class="rating">⭐ Movie</p>
 
-                <button onclick="alert('Salaar booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Salaar') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Kalki 2898 AD -->
@@ -115,9 +115,9 @@
                 <p>Sci-Fi | Action | Telugu</p>
                 <p class="rating">⭐ Movie</p>
 
-                <button onclick="alert('Kalki booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Kalki 2898 AD') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Sita Ramam -->
@@ -130,9 +130,9 @@
                 <p>Romance | Drama | Telugu</p>
                 <p class="rating">⭐ Movie</p>
 
-                <button onclick="alert('Sita Ramam booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Sita Ramam') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Arjun Reddy -->
@@ -145,9 +145,9 @@
                 <p>Romance | Drama | Telugu</p>
                 <p class="rating">⭐ Movie</p>
 
-                <button onclick="alert('Arjun Reddy booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Arjun Reddy') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Pushpa 2 -->
@@ -160,9 +160,9 @@
                 <p>Action | Drama | Telugu</p>
                 <p class="rating">⭐ 8.2/10</p>
 
-                <button onclick="alert('Pushpa 2 booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Pushpa 2: The Rule') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Devara -->
@@ -175,9 +175,9 @@
                 <p>Action | Thriller | Telugu</p>
                 <p class="rating">⭐ 6.3/10</p>
 
-                <button onclick="alert('Devara booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Devara: Part 1') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
             <!-- Hanu-Man -->
@@ -190,9 +190,9 @@
                 <p>Fantasy | Action | Telugu</p>
                 <p class="rating">⭐ 7.8/10</p>
 
-                <button onclick="alert('Hanu-Man booking coming soon!')">
+                <a class="book-btn" href="{{ url_for('book', movie='Hanu-Man') }}">
                     Book Now
-                </button>
+                </a>
             </div>
 
         </div>
@@ -253,6 +253,7 @@
                 if (matchesName && matchesLanguage) {
 
                     card.style.display = "";
+
                     visibleCount++;
 
                 } else {

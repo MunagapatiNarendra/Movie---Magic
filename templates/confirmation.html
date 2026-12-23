@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | Movie Magic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🎬 Movie Magic</h1>
+</header>
+
+<div class="confirmation-container">
+    <h1>🎉 Booking Confirmed!</h1>
+    <p>Your movie tickets have been booked successfully.</p>
+
+    <div class="ticket">
+        <h2>{{ movie }}</h2>
+        <p><strong>Selected Seats:</strong> {{ selected_seats | join(", ") }}</p>
+        <p><strong>Number of Tickets:</strong> {{ selected_seats | length }}</p>
+        <h2>Total Amount: ₹{{ total }}</h2>
+        <p>Booking Status: Confirmed</p>
+    </div>
+
+    <a href="/" class="home-button">Back to Home</a>
+</div>
+
+</body>
+</html>

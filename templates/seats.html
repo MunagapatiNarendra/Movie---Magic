@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Select Seats | Movie Magic</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🎬 Movie Magic</h1>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<main class="booking-container">
+
+    <h2>Select Your Seats</h2>
+    <h3>{{ movie }}</h3>
+
+    <div class="screen">SCREEN THIS WAY</div>
+
+    <div class="seat-legend">
+        <span><i class="legend-seat available"></i> Available</span>
+        <span><i class="legend-seat selected"></i> Selected</span>
+        <span><i class="legend-seat booked"></i> Booked</span>
+    </div>
+
+    <form action="{{ url_for('confirm', movie=movie) }}"
+          method="POST">
+
+        <div class="seat-grid">
+
+            {% for seat in seats %}
+
+                <label class="seat-label">
+
+                    <input
+                        type="checkbox"
+                        name="seats"
+                        value="{{ seat.name }}"
+                        {% if seat.booked %}disabled{% endif %}
+                    >
+
+                    <span class="seat {% if seat.booked %}booked{% endif %}">
+                        {{ seat.name }}
+                    </span>
+
+                </label>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="customer-details">
+
+            <h2>Customer Details</h2>
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                maxlength="100"
+                required
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <label>Mobile Number</label>
+            <input
+                type="tel"
+                name="mobile"
+                placeholder="Enter 10-digit mobile number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <p>Payment: Free Demo Booking</p>
+            <p>No online payment required.</p>
+
+        </div>
+
+        <div class="booking-summary">
+
+            <p>
+                Selected Seats:
+                <strong id="selectedSeats">None</strong>
+            </p>
+
+            <p>Ticket Price: ₹{{ seat_price }} per seat</p>
+
+            <h3>
+                Total: ₹<span id="totalPrice">0</span>
+            </h3>
+
+            <button type="submit">Confirm Booking</button>
+
+        </div>
+
+    </form>
+
+</main>
+
+<script>
+
+    const checkboxes = document.querySelectorAll(
+        'input[name="seats"]:not(:disabled)'
+    );
+
+    const selectedSeats =
+        document.getElementById("selectedSeats");
+
+    const totalPrice =
+        document.getElementById("totalPrice");
+
+    const price = { seat_price };
+
+    function updateBooking() {
+
+        const selected = Array.from(checkboxes)
+            .filter(box => box.checked)
+            .map(box => box.value);
+
+        selectedSeats.textContent =
+            selected.length ? selected.join(", ") : "None";
+
+        totalPrice.textContent =
+            selected.length * price;
+    }
+
+    checkboxes.forEach(box => {
+        box.addEventListener("change", updateBooking);
+    });
+
+    updateBooking();
+
+</script>
+
+</body>
+</html>
